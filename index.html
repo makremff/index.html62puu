@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <meta content="#000000" name="theme-color"/>
+    <title>Earnigram</title>
+    <link href="logo.png" rel="icon" type="image/png"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-image {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .info-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .balance-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .rf-balance {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .balance-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .wheel-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+        }
+        
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff6b6b, #ffd93d, #6bcf7f, #4d96ff, 
+                #9b59b6, #ff6b6b
+            );
+            position: relative;
+            transition: transform 3s cubic-bezier(0.2, 0.8, 0.3, 1);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+        
+        .spin-button {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .spin-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .spin-button:active {
+            transform: translateY(0);
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .action-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .wheel-container {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Earnigram</h1>
+        </div>
+        
+        <div class="logo-section">
+            <img src="log.png" alt="Earnigram Logo" class="logo-image" onerror="this.style.display='none'">
+        </div>
+        
+        <div class="main-content">
+            <div class="info-panel">
+                <div class="balance-section">
+                    <div class="balance-label">RF Balance</div>
+                    <div class="rf-balance">RF 1,234.56</div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">1,421.76</div>
+                        <div class="stat-label">Liny Dihr Board</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">132</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">11,566</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn">Wallet Connect</button>
+                    <button class="action-btn">Referral</button>
+                    <button class="action-btn">Watch Ads</button>
+                    <button class="action-btn">Watch Ads</button>
+                </div>
+            </div>
+            
+            <div class="wheel-section">
+                <h2>Wheel Game</h2>
+                <div class="wheel-container">
+                    <div class="wheel" id="wheel"></div>
+                    <div class="wheel-center"></div>
+                </div>
+                <button class="spin-button" onclick="spinWheel()">SPIN WHEEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function spinWheel() {
+            const wheel = document.getElementById('wheel');
+            const degrees = 1440 + Math.floor(Math.random() * 360);
+            
+            wheel.style.transform = `rotate(${degrees}deg)`;
+            
+            // Reset animation after completion
+            setTimeout(() => {
+                // Show winning message based on final position
+                const segments = 6;
+                const segmentAngle = 360 / segments;
+                const finalAngle = degrees % 360;
+                const winningSegment = Math.floor(finalAngle / segmentAngle);
+                
+                const prizes = ['RF 100', 'RF 50', 'RF 200', 'RF 25', 'RF 150', 'RF 75'];
+                alert(`Congratulations! You won: ${prizes[winningSegment]}`);
+            }, 3000);
+        }
+        
+        // Initialize wheel segments
+        document.addEventListener('DOMContentLoaded', function() {
+            const wheel = document.getElementById('wheel');
+            const segments = 6;
+            
+            for (let i = 0; i < segments; i++) {
+                const segment = document.createElement('div');
+                segment.style.position = 'absolute';
+                segment.style.top = '0';
+                segment.style.left = '50%';
+                segment.style.width = '2px';
+                segment.style.height = '50%';
+                segment.style.backgroundColor = 'white';
+                segment.style.transformOrigin = 'bottom center';
+                segment.style.transform = `rotate(${i * (360 / segments)}deg)`;
+                wheel.appendChild(segment);
+            }
+        });
+    </script>
+</body>
+</html>
